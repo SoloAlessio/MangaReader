@@ -1,0 +1,47 @@
+/* src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 244 236 224;
+    --surface-1: 250 246 240;
+    --surface-2: 248 241 226;
+    --text-primary: 26 24 20;
+    --text-secondary: 92 84 74;
+    --text-tertiary: 138 127 111;
+    --vermilion: 210 69 30;
+    --vermilion-d: 168 51 26;
+    --vermilion-l: 231 106 63;
+    --gold: 201 169 97;
+    --matcha: 107 142 111;
+    --indigo: 46 58 79;
+    --sakura: 232 181 189;
+    --border: 26 24 20;
+  }
+  .dark {
+    --bg: 20 17 13;
+    --surface-1: 31 27 22;
+    --surface-2: 42 37 32;
+    --text-primary: 244 236 224;
+    --text-secondary: 184 172 151;
+    --text-tertiary: 122 113 101;
+    --vermilion: 231 106 63;
+    --vermilion-d: 210 69 30;
+    --vermilion-l: 250 130 90;
+    --gold: 217 184 114;
+    --matcha: 136 176 140;
+    --indigo: 78 100 138;
+    --sakura: 235 192 200;
+    --border: 244 236 224;
+  }
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-bg text-text-primary font-sans antialiased;
+    background-image:
+      radial-gradient(1200px 800px at 20% 0%, rgb(var(--vermilion) / 0.07), transparent 60%),
+      radial-gradient(900px 600px at 100% 100%, rgb(var(--matcha) / 0.08), transparent 60%);
+  }
+  ::selection { background: rgb(var(--vermilion)); color: rgb(var(--surface-1)); }
+}
