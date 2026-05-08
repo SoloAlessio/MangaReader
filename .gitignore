@@ -6,3 +6,10 @@ dist/
 .env.local
 .vscode/
 .idea/
+
+# TypeScript build artifacts
+*.tsbuildinfo
+
+# Generated from vite.config.ts by tsc -b (composite project)
+vite.config.js
+vite.config.d.ts
