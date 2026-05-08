@@ -122,3 +122,37 @@ describe('mapChapterPages', () => {
     expect(out.dataSaverFiles).toEqual(['1s.jpg', '2s.jpg']);
   });
 });
+
+describe('mapManga edge cases', () => {
+  const minimal: MdManga = {
+    id: 'm', type: 'manga' as const,
+    attributes: {
+      title: { en: 'X' },
+      altTitles: [],
+      description: {},
+      originalLanguage: 'ja',
+      status: 'ongoing' as const,
+      year: null,
+      contentRating: 'safe' as const,
+      tags: [],
+    },
+    relationships: [],
+  };
+
+  it('descrizione vuota → stringa vuota', () => {
+    expect(mapManga(minimal).syn).toBe('');
+  });
+  it('autore mancante → "Sconosciuto"', () => {
+    expect(mapManga(minimal).author).toBe('Sconosciuto');
+  });
+  it('rating/follows mancanti → null', () => {
+    expect(mapManga(minimal).ratingScore).toBeNull();
+    expect(mapManga(minimal).followedCount).toBeNull();
+  });
+  it('jp vuoto se nessuna fonte ja', () => {
+    expect(mapManga(minimal).jp).toBe('');
+  });
+  it('genres array vuoto se nessun tag', () => {
+    expect(mapManga(minimal).genres).toEqual([]);
+  });
+});
