@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#D2451E" transform="rotate(-2 32 32)"/>
+  <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central"
+        font-family="Noto Serif JP, serif" font-size="38" font-weight="700"
+        fill="#FBF4E6" transform="rotate(-2 32 32)">読</text>
+</svg>

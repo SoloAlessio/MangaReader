@@ -3,9 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yomi · 読み</title>
+    <title>Yomi · 読み — Manga Reader</title>
+    <meta name="description" content="Yomi — un browser per leggere, non per essere distratti." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Theme bootstrap: applica .dark prima di qualsiasi paint -->
+    <script>
+      try {
+        const raw = localStorage.getItem('yomi:ui');
+        const ui = raw ? JSON.parse(raw) : null;
+        const theme = ui?.state?.theme ?? 'system';
+        const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+        if (theme === 'dark' || (theme === 'system' && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch {}
+    </script>
+
+    <!-- Splash inline -->
+    <style>
+      #yomi-splash {
+        position: fixed; inset: 0; display: grid; place-items: center;
+        background: #F4ECE0; transition: opacity .4s ease; z-index: 9999;
+      }
+      .dark #yomi-splash { background: #14110D; }
+      #yomi-splash > div {
+        width: 64px; height: 64px; background: #D2451E; border-radius: 14px;
+        display: grid; place-items: center; transform: rotate(-2deg);
+        box-shadow: 0 8px 22px -10px rgba(210,69,30,.6);
+      }
+      #yomi-splash span {
+        font-family: 'Noto Serif JP', serif; color: #FBF4E6;
+        font-size: 30px; font-weight: 700;
+      }
+    </style>
   </head>
   <body>
+    <div id="yomi-splash"><div><span>読</span></div></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

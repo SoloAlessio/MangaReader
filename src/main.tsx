@@ -17,3 +17,10 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 );
+
+requestAnimationFrame(() => {
+  const splash = document.getElementById('yomi-splash');
+  if (!splash) return;
+  splash.style.opacity = '0';
+  setTimeout(() => splash.remove(), 400);
+});
