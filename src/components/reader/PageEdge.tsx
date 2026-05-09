@@ -23,13 +23,14 @@ export function PageEdge({ side, label, disabled, onClick }: PageEdgeProps) {
       )}
     >
       <motion.span
-        whileHover={!disabled ? { scale: 1.12, backgroundColor: 'rgb(231 106 63 / 0.45)' } : {}}
+        whileHover={!disabled ? { scale: 1.12, backgroundColor: 'rgb(231 106 63 / 0.55)' } : {}}
         transition={{ duration: 0.25 }}
         className={cn(
-          'w-[54px] h-[54px] rounded-full grid place-items-center backdrop-blur-md transition-colors',
-          'bg-white/[0.10] border border-white/[0.20]',
-          'font-jp font-bold text-[28px] text-bg/60',
-          !disabled && 'group-hover:text-bg group-hover:border-vermilion',
+          'w-[56px] h-[56px] rounded-full grid place-items-center backdrop-blur-md transition-colors',
+          'bg-white/20 border border-white/40 shadow-[0_4px_14px_rgba(0,0,0,0.5)]',
+          // text-white per essere theme-independent (il reader è sempre su sfondo nero)
+          'font-jp font-bold text-[28px] text-white/85',
+          !disabled && 'group-hover:text-white group-hover:border-vermilion',
         )}
       >
         {label}

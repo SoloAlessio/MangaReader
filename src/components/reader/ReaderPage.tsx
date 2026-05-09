@@ -5,6 +5,7 @@ import { pageTurnVariants, reducedMotionFade, ease } from '@/lib/motion';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import type { ReadingDirection } from '@/types/manga';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { cn } from '@/lib/cn';
 import { RefreshCw } from 'lucide-react';
 
 interface ReaderPageProps {
@@ -27,9 +28,11 @@ export function ReaderPage({ url, pageNumber, direction, zoom, onReload }: Reade
       initial="enter"
       animate="center"
       exit="exit"
-      style={{ scale: zoom, transformStyle: 'preserve-3d' }}
       transition={{ duration: 0.45, ease }}
-      className="absolute inset-0 grid place-items-center px-4"
+      // flex centra l'img con vincoli affidabili. Niente scale qui:
+      // lo zoom è applicato direttamente sull'img (vedi sotto), così la
+      // transform di scale non confligge con quella della page-turn animation.
+      className="absolute inset-0 flex items-center justify-center p-4"
     >
       {state === 'error' ? (
         <div className="bg-[#FBF4E6] dark:bg-surface-2 rounded-lg p-8 text-center max-w-sm">
@@ -45,14 +48,27 @@ export function ReaderPage({ url, pageNumber, direction, zoom, onReload }: Reade
       ) : (
         <>
           {state === 'loading' && (
-            <Skeleton className="w-full max-w-[600px] aspect-[2/3] max-h-full absolute" rounded="md" />
+            <Skeleton className="absolute inset-4 mx-auto max-w-[600px] aspect-[2/3] rounded-md" />
           )}
           <img
             src={url}
             alt={`Pagina ${pageNumber}`}
             onLoad={() => setState('loaded')}
             onError={() => setState('error')}
-            className={`max-h-full max-w-full w-auto h-auto rounded-md shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7),0_12px_24px_-8px_rgba(0,0,0,0.5)] transition-opacity duration-300 ${state === 'loaded' ? 'opacity-100' : 'opacity-0'}`}
+            // object-contain rispetta l'aspect-ratio dentro max-h/w-full.
+            // Lo zoom è una transform CSS sul solo img, indipendente dalla
+            // page-turn animation che vive sul wrapper motion.div.
+            style={{
+              transform: `scale(${zoom})`,
+              transformOrigin: 'center',
+              transition: 'transform 0.25s ease-out',
+            }}
+            className={cn(
+              'max-h-full max-w-full w-auto h-auto object-contain rounded-md',
+              'shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7),0_12px_24px_-8px_rgba(0,0,0,0.5)]',
+              'transition-opacity duration-300',
+              state === 'loaded' ? 'opacity-100' : 'opacity-0',
+            )}
             draggable={false}
           />
         </>
