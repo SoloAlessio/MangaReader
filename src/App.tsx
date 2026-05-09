@@ -1,6 +1,15 @@
 // src/App.tsx
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useTrending } from '@/hooks/useTrending';
+import { lazy, Suspense } from 'react';
+import { AppShell } from '@/components/layout/AppShell';
+import { ReaderLayout } from '@/components/layout/ReaderLayout';
+
+const HomePage = lazy(() => import('@/pages/HomePage'));
+const LibraryPage = lazy(() => import('@/pages/LibraryPage'));
+const MangaDetailPage = lazy(() => import('@/pages/MangaDetailPage'));
+const ReaderPage = lazy(() => import('@/pages/ReaderPage'));
+const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
 const qc = new QueryClient({
   defaultOptions: {
@@ -8,31 +17,28 @@ const qc = new QueryClient({
   },
 });
 
-function TrendingSmoke() {
-  const { data, isLoading, error } = useTrending(3);
-  if (isLoading) return <div className="font-mono text-sm text-text-tertiary">Caricamento…</div>;
-  if (error)     return <div className="text-vermilion">{String(error)}</div>;
-  return (
-    <ul className="space-y-2">
-      {data?.map((m) => (
-        <li key={m.id} className="font-mono text-sm">
-          {m.title} <span className="text-text-tertiary">— {m.jp || '—'}</span>
-        </li>
-      ))}
-    </ul>
-  );
+function PageFallback() {
+  return <div className="p-9 font-mono text-sm text-text-tertiary">読 · Caricamento…</div>;
 }
 
 export default function App() {
   return (
     <QueryClientProvider client={qc}>
-      <div className="min-h-screen flex items-center justify-center p-8">
-        <div className="rounded-lg bg-surface-1 px-8 py-6 shadow-card max-w-md w-full">
-          <div className="text-xs font-mono text-vermilion uppercase tracking-widest mb-1">読 · Yomi</div>
-          <h1 className="font-serif text-3xl text-text-primary mb-4">Hooks OK</h1>
-          <TrendingSmoke />
-        </div>
-      </div>
+      <BrowserRouter>
+        <Suspense fallback={<PageFallback />}>
+          <Routes>
+            <Route element={<AppShell />}>
+              <Route index            element={<HomePage />} />
+              <Route path="library"   element={<LibraryPage />} />
+              <Route path="manga/:id" element={<MangaDetailPage />} />
+            </Route>
+            <Route element={<ReaderLayout />}>
+              <Route path="reader/:mangaId/:chapterId" element={<ReaderPage />} />
+            </Route>
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
+      </BrowserRouter>
     </QueryClientProvider>
   );
 }
