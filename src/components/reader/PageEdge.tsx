@@ -23,11 +23,12 @@ export function PageEdge({ side, label, disabled, onClick }: PageEdgeProps) {
       )}
     >
       <motion.span
-        whileHover={!disabled ? { scale: 1.1, backgroundColor: 'rgb(231 106 63 / 0.4)' } : {}}
-        transition={{ duration: 0.3 }}
+        whileHover={!disabled ? { scale: 1.12, backgroundColor: 'rgb(231 106 63 / 0.45)' } : {}}
+        transition={{ duration: 0.25 }}
         className={cn(
-          'w-[50px] h-[50px] rounded-full grid place-items-center bg-white/[0.05] border border-white/[0.08] backdrop-blur-md',
-          'font-jp font-bold text-[26px] text-transparent',
+          'w-[54px] h-[54px] rounded-full grid place-items-center backdrop-blur-md transition-colors',
+          'bg-white/[0.10] border border-white/[0.20]',
+          'font-jp font-bold text-[28px] text-bg/60',
           !disabled && 'group-hover:text-bg group-hover:border-vermilion',
         )}
       >

@@ -45,14 +45,14 @@ export function ReaderPage({ url, pageNumber, direction, zoom, onReload }: Reade
       ) : (
         <>
           {state === 'loading' && (
-            <Skeleton className="w-full max-w-[600px] aspect-[2/3] max-h-[86vh] absolute" rounded="md" />
+            <Skeleton className="w-full max-w-[600px] aspect-[2/3] max-h-full absolute" rounded="md" />
           )}
           <img
             src={url}
             alt={`Pagina ${pageNumber}`}
             onLoad={() => setState('loaded')}
             onError={() => setState('error')}
-            className={`max-h-[86vh] max-w-full w-auto h-auto rounded-md shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7),0_12px_24px_-8px_rgba(0,0,0,0.5)] transition-opacity duration-300 ${state === 'loaded' ? 'opacity-100' : 'opacity-0'}`}
+            className={`max-h-full max-w-full w-auto h-auto rounded-md shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7),0_12px_24px_-8px_rgba(0,0,0,0.5)] transition-opacity duration-300 ${state === 'loaded' ? 'opacity-100' : 'opacity-0'}`}
             draggable={false}
           />
         </>
