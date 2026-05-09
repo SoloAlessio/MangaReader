@@ -19,15 +19,21 @@ export function SearchOverlay() {
 
   const { data: results = [], isLoading } = useSearch(query);
 
+  // Reset legittimo on-open: query e focused-idx sono local state che
+  // rispecchiano una "session" di ricerca, non state derivato.
   useEffect(() => {
     if (open) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setQuery('');
       setFocusedIdx(0);
       setTimeout(() => inputRef.current?.focus(), 80);
     }
   }, [open]);
 
-  useEffect(() => { setFocusedIdx(0); }, [results]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setFocusedIdx(0);
+  }, [results]);
 
   const onSelect = (m: Manga) => {
     close();

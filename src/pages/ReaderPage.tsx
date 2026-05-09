@@ -150,9 +150,9 @@ export default function ReaderPage() {
   const onSwipeEnd = (_e: unknown, info: PanInfo) => {
     const threshold = window.innerWidth * 0.3;
     if (info.offset.x < -threshold) {
-      direction === 'rtl' ? goPrev() : goNext();
+      if (direction === 'rtl') goPrev(); else goNext();
     } else if (info.offset.x > threshold) {
-      direction === 'rtl' ? goNext() : goPrev();
+      if (direction === 'rtl') goNext(); else goPrev();
     }
     swipe.start({ x: 0 });
   };

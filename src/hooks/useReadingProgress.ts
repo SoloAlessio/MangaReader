@@ -1,5 +1,5 @@
 // src/hooks/useReadingProgress.ts
-import { useEffect, useMemo, useRef, useCallback } from 'react';
+import { useEffect, useMemo, useCallback } from 'react';
 import { useLibraryStore } from '@/store/libraryStore';
 import { debounce } from '@/lib/debounce';
 import { PROGRESS_DEBOUNCE_MS } from '@/lib/constants';
@@ -19,15 +19,12 @@ export function useReadingProgress(mangaId: string | undefined) {
       ),
     [mangaId, setProgress],
   );
-  const ref = useRef(debouncedSave);
-  ref.current = debouncedSave;
 
-  // Flush in caso di unmount del hook (cleanup interno).
-  useEffect(() => () => ref.current.flush(), []);
+  // Flush dell'eventuale save pending quando debouncedSave viene rimpiazzato
+  // (cambio mangaId) o quando il consumer si smonta. Niente ref.
+  useEffect(() => () => debouncedSave.flush(), [debouncedSave]);
 
-  // STABILI rispetto a debouncedSave (a sua volta memoizzato).
-  // Questo evita loop di re-render quando i consumer usano save/flush
-  // come dipendenze di useEffect.
+  // Stable refs (debouncedSave è memoizzato → save/flush sono stabili).
   const save = useCallback(
     (chapterId: string, page: number) => debouncedSave(chapterId, page),
     [debouncedSave],

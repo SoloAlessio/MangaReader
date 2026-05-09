@@ -21,7 +21,8 @@ export function AppShell() {
   useKeyboard((e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      searchOpen ? closeSearch() : openSearch();
+      if (searchOpen) closeSearch();
+      else openSearch();
     }
   });
 
