@@ -18,6 +18,7 @@ import { ReaderPage as PageView } from '@/components/reader/ReaderPage';
 import { PageEdge } from '@/components/reader/PageEdge';
 import { ReaderLoadingState, ReaderErrorState } from '@/components/reader/ReaderLoadingState';
 import { EndOfChapterPanel } from '@/components/reader/EndOfChapterPanel';
+import { FocusExitButton } from '@/components/reader/FocusExitButton';
 
 export default function ReaderPage() {
   const { mangaId, chapterId } = useParams<{ mangaId: string; chapterId: string }>();
@@ -95,13 +96,21 @@ export default function ReaderPage() {
     if (page > 1) goToPage(page - 1);
   }, [page, goToPage]);
 
-  // Mappatura tasti freccia in base alla direzione
+  // Mappatura tasti freccia in base alla direzione.
+  // Priorità ESC: 1) chiudi end-panel, 2) esci da focus mode,
+  // 3) esci da fullscreen, 4) torna indietro.
   useKeyboard((e) => {
     if (showEnd) {
-      if (e.key === 'Escape') setShowEnd(false);
+      if (e.key === 'Escape') { e.preventDefault(); setShowEnd(false); }
       return;
     }
-    if (e.key === 'Escape') { e.preventDefault(); navigate(-1); return; }
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      if (focus) { useUiStore.getState().toggleFocus(); return; }
+      if (document.fullscreenElement) { document.exitFullscreen?.(); return; }
+      navigate(-1);
+      return;
+    }
     if (e.key === ' ') { e.preventDefault(); goNext(); return; }
     if (e.key === 'f' || e.key === 'F') { e.preventDefault(); useUiStore.getState().toggleFocus(); return; }
     if (e.key === '+' || e.key === '=') { e.preventDefault(); useUiStore.getState().setZoom(0.1); return; }
@@ -214,9 +223,12 @@ export default function ReaderPage() {
             mangaId={mangaId!}
             chapterNumber={currentChapter?.number ?? '—'}
             nextChapterId={nextChapter?.id ?? null}
+            onDismiss={() => setShowEnd(false)}
           />
         )}
       </div>
+
+      <FocusExitButton />
 
       <motion.footer
         initial={{ y: 100 }}

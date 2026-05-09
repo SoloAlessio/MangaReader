@@ -1,15 +1,16 @@
 // src/components/reader/EndOfChapterPanel.tsx
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Library } from 'lucide-react';
+import { ArrowRight, Library, X } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 interface EndOfChapterPanelProps {
   mangaId: string;
   chapterNumber: string;
   nextChapterId: string | null;
+  onDismiss: () => void;
 }
 
-export function EndOfChapterPanel({ mangaId, chapterNumber, nextChapterId }: EndOfChapterPanelProps) {
+export function EndOfChapterPanel({ mangaId, chapterNumber, nextChapterId, onDismiss }: EndOfChapterPanelProps) {
   const navigate = useNavigate();
   const onNext = () => {
     if (nextChapterId) navigate(`/reader/${mangaId}/${nextChapterId}?page=1`);
@@ -22,6 +23,16 @@ export function EndOfChapterPanel({ mangaId, chapterNumber, nextChapterId }: End
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       className="absolute inset-0 grid place-items-center bg-black/80 backdrop-blur-sm"
     >
+      {/* Bottone close (× in alto a destra del panel). Sempre disponibile. */}
+      <button
+        onClick={onDismiss}
+        aria-label="Chiudi"
+        title="Chiudi (ESC)"
+        className="absolute top-4 right-4 h-10 w-10 rounded-full grid place-items-center bg-white/10 border border-white/20 text-white/80 hover:bg-white/20 hover:text-white transition-colors"
+      >
+        <X className="h-5 w-5" strokeWidth={2.2} />
+      </button>
+
       <div className="text-center max-w-md px-6">
         <div className="font-jp text-[120px] leading-none text-vermilion mb-4">完</div>
         <h2 className="font-serif text-3xl text-white mb-2">
@@ -48,6 +59,12 @@ export function EndOfChapterPanel({ mangaId, chapterNumber, nextChapterId }: End
             <Library className="h-4 w-4" strokeWidth={2} />
             Torna al manga
           </Link>
+          <button
+            onClick={onDismiss}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-white/70 hover:text-white hover:bg-white/5 transition-colors"
+          >
+            Resta qui
+          </button>
         </div>
       </div>
     </motion.div>
