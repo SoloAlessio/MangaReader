@@ -4,12 +4,26 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Sidebar } from './Sidebar';
 import { BottomNav } from './BottomNav';
 import { ToastViewport } from '@/components/ui/Toast';
+import { SearchOverlay } from '@/components/search/SearchOverlay';
 import { routeTransition } from '@/lib/motion';
 import { useTheme } from '@/hooks/useTheme';
+import { useKeyboard } from '@/hooks/useKeyboard';
+import { useUiStore } from '@/store/uiStore';
 
 export function AppShell() {
   const location = useLocation();
-  useTheme(); // applica .dark a <html>
+  useTheme();
+
+  const openSearch = useUiStore((s) => s.openSearch);
+  const closeSearch = useUiStore((s) => s.closeSearch);
+  const searchOpen = useUiStore((s) => s.searchOpen);
+
+  useKeyboard((e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      searchOpen ? closeSearch() : openSearch();
+    }
+  });
 
   return (
     <div className="grid lg:grid-cols-[240px_1fr] xl:grid-cols-[280px_1fr] min-h-screen">
@@ -29,6 +43,7 @@ export function AppShell() {
       </main>
       <BottomNav />
       <ToastViewport />
+      <SearchOverlay />
     </div>
   );
 }
