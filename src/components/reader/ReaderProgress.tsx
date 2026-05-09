@@ -14,7 +14,7 @@ export function ReaderProgress({ currentPage, totalPages }: ReaderProgressProps)
           style={{ width: `${pct}%` }}
         />
       </div>
-      <div className="font-mono text-xs text-bg/70 flex items-center gap-2.5 tabular-nums">
+      <div className="font-mono text-xs text-white/70 flex items-center gap-2.5 tabular-nums">
         <span aria-live="polite">{currentPage} / {totalPages}</span>
         <span className="font-jp text-vermilion">頁</span>
       </div>

@@ -41,7 +41,7 @@ export function PagesStrip({ thumbUrls, currentIdx, onSelect }: PagesStripProps)
           />
           {/* fallback se l'immagine non carica: vede solo il numero */}
           <span className={cn(
-            'absolute bottom-0 right-0 px-0.5 text-[8px] font-mono leading-none rounded-tl text-bg',
+            'absolute bottom-0 right-0 px-0.5 text-[8px] font-mono leading-none rounded-tl text-white',
             i === currentIdx ? 'bg-vermilion' : 'bg-black/60',
           )}>
             {i + 1}

@@ -11,17 +11,17 @@ export function ZoomControls() {
       <button
         onClick={() => setZoom(-0.1)}
         aria-label="Zoom out"
-        className="h-9 w-9 rounded-full grid place-items-center text-bg/70 hover:bg-white/10 hover:text-bg transition-colors"
+        className="h-9 w-9 rounded-full grid place-items-center text-white/70 hover:bg-white/10 hover:text-white transition-colors"
       >
         <ZoomOut className="h-4 w-4" strokeWidth={2.2} />
       </button>
-      <span className="font-mono text-[11.5px] text-bg/70 px-2 min-w-[42px] text-center tabular-nums">
+      <span className="font-mono text-[11.5px] text-white/70 px-2 min-w-[42px] text-center tabular-nums">
         {Math.round(zoom * 100)}%
       </span>
       <button
         onClick={() => setZoom(0.1)}
         aria-label="Zoom in"
-        className="h-9 w-9 rounded-full grid place-items-center text-bg/70 hover:bg-white/10 hover:text-bg transition-colors"
+        className="h-9 w-9 rounded-full grid place-items-center text-white/70 hover:bg-white/10 hover:text-white transition-colors"
       >
         <ZoomIn className="h-4 w-4" strokeWidth={2.2} />
       </button>

@@ -24,7 +24,7 @@ export function FullscreenToggle() {
     <button
       onClick={toggle}
       aria-label={isFs ? 'Esci da schermo intero' : 'Schermo intero'}
-      className="h-9 w-9 rounded-full grid place-items-center text-bg/70 hover:bg-white/10 hover:text-bg transition-colors"
+      className="h-9 w-9 rounded-full grid place-items-center text-white/70 hover:bg-white/10 hover:text-white transition-colors"
     >
       <Icon className="h-4 w-4" strokeWidth={2.2} />
     </button>

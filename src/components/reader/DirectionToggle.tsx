@@ -27,7 +27,7 @@ export function DirectionToggle({ effective }: DirectionToggleProps) {
       onClick={onClick}
       title={`Direzione: ${label}`}
       aria-label={`Direzione lettura: ${label}`}
-      className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full text-bg/70 hover:bg-white/10 hover:text-bg transition-colors"
+      className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full text-white/70 hover:bg-white/10 hover:text-white transition-colors"
     >
       <BookOpenText className="h-4 w-4" strokeWidth={2.2} />
       <span className="font-mono text-[11px]">{label}</span>

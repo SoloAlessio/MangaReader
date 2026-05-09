@@ -29,14 +29,14 @@ export function ReaderTopBar({ title, chapterLabel, effectiveDirection }: Reader
       <button
         onClick={() => navigate(-1)}
         aria-label="Torna al manga"
-        className="h-10 w-10 rounded-full grid place-items-center bg-white/5 text-bg/70 hover:bg-white/10 hover:text-bg transition-colors"
+        className="h-10 w-10 rounded-full grid place-items-center bg-white/5 text-white/70 hover:bg-white/10 hover:text-white transition-colors"
       >
         <ArrowLeft className="h-5 w-5" strokeWidth={2.2} />
       </button>
 
       <div className="flex-1 min-w-0 hidden sm:block">
-        <div className="font-serif font-semibold text-[18px] -tracking-[0.015em] text-bg truncate">{title}</div>
-        <div className="text-[12.5px] text-bg/60 truncate">{chapterLabel}</div>
+        <div className="font-serif font-semibold text-[18px] -tracking-[0.015em] text-white truncate">{title}</div>
+        <div className="text-[12.5px] text-white/60 truncate">{chapterLabel}</div>
       </div>
 
       <div className="flex items-center gap-1 p-1 bg-white/[0.06] backdrop-blur-md rounded-full">

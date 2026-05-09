@@ -40,7 +40,7 @@ export function ReaderPage({ url, pageNumber, direction, zoom, onReload }: Reade
           <div className="text-text-primary text-sm mb-4">Pagina non disponibile</div>
           <button
             onClick={() => { setState('loading'); onReload(); }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-vermilion text-bg text-sm font-semibold"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-vermilion text-white text-sm font-semibold"
           >
             <RefreshCw className="h-3.5 w-3.5" /> Ricarica
           </button>

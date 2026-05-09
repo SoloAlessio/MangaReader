@@ -12,7 +12,7 @@ export function ReaderLoadingState() {
         >
           読
         </motion.div>
-        <div className="font-mono text-sm text-bg/60">Sto recuperando il capitolo…</div>
+        <div className="font-mono text-sm text-white/60">Sto recuperando il capitolo…</div>
       </div>
     </div>
   );
@@ -28,11 +28,11 @@ export function ReaderErrorState({ message, onRetry }: ReaderErrorStateProps) {
     <div className="flex-1 grid place-items-center">
       <div className="text-center max-w-md px-6">
         <div className="font-jp text-[100px] leading-none text-vermilion mb-3">失</div>
-        <h2 className="font-serif text-2xl text-bg mb-2">Capitolo non disponibile</h2>
-        <p className="text-bg/60 text-sm mb-6">{message}</p>
+        <h2 className="font-serif text-2xl text-white mb-2">Capitolo non disponibile</h2>
+        <p className="text-white/60 text-sm mb-6">{message}</p>
         <button
           onClick={onRetry}
-          className="px-5 py-2.5 rounded-full bg-vermilion text-bg font-semibold text-sm hover:bg-vermilion-l transition-colors"
+          className="px-5 py-2.5 rounded-full bg-vermilion text-white font-semibold text-sm hover:bg-vermilion-l transition-colors"
         >
           Riprova
         </button>

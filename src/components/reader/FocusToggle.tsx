@@ -13,7 +13,7 @@ export function FocusToggle() {
       title="Focus mode (F)"
       className={cn(
         'h-9 w-9 rounded-full grid place-items-center transition-colors',
-        focus ? 'bg-vermilion text-bg' : 'text-bg/70 hover:bg-white/10 hover:text-bg',
+        focus ? 'bg-vermilion text-white' : 'text-white/70 hover:bg-white/10 hover:text-white',
       )}
     >
       <Focus className="h-4 w-4" strokeWidth={2} />

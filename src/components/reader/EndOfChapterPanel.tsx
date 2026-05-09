@@ -24,10 +24,10 @@ export function EndOfChapterPanel({ mangaId, chapterNumber, nextChapterId }: End
     >
       <div className="text-center max-w-md px-6">
         <div className="font-jp text-[120px] leading-none text-vermilion mb-4">完</div>
-        <h2 className="font-serif text-3xl text-bg mb-2">
+        <h2 className="font-serif text-3xl text-white mb-2">
           {nextChapterId ? `Hai finito il capitolo ${chapterNumber}` : 'Sei in pari!'}
         </h2>
-        <p className="text-bg/60 text-sm mb-7">
+        <p className="text-white/60 text-sm mb-7">
           {nextChapterId
             ? 'Vuoi continuare con il prossimo?'
             : 'Non ci sono altri capitoli pubblicati in italiano per questa opera.'}
@@ -36,14 +36,14 @@ export function EndOfChapterPanel({ mangaId, chapterNumber, nextChapterId }: End
           {nextChapterId && (
             <button
               onClick={onNext}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-vermilion text-bg font-semibold hover:bg-vermilion-l transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-vermilion text-white font-semibold hover:bg-vermilion-l transition-colors"
             >
               Capitolo successivo <ArrowRight className="h-4 w-4" strokeWidth={2.2} />
             </button>
           )}
           <Link
             to={`/manga/${mangaId}`}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-transparent text-bg border border-white/20 font-semibold hover:bg-white/5 transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-transparent text-white border border-white/20 font-semibold hover:bg-white/5 transition-colors"
           >
             <Library className="h-4 w-4" strokeWidth={2} />
             Torna al manga
