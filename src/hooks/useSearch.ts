@@ -1,7 +1,7 @@
 // src/hooks/useSearch.ts
 import { useEffect, useState } from 'react';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
-import { searchManga } from '@/services/mangadex';
+import { searchManga } from '@/services/suwayomi';
 import { SEARCH_DEBOUNCE_MS } from '@/lib/constants';
 
 export function useSearch(rawQuery: string) {

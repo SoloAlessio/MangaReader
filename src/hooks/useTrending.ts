@@ -1,6 +1,6 @@
 // src/hooks/useTrending.ts
 import { useQuery } from '@tanstack/react-query';
-import { listTrending } from '@/services/mangadex';
+import { listTrending } from '@/services/suwayomi';
 
 export function useTrending(limit = 5) {
   return useQuery({

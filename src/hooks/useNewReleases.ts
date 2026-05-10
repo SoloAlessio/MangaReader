@@ -1,6 +1,6 @@
 // src/hooks/useNewReleases.ts
 import { useQuery } from '@tanstack/react-query';
-import { listNewReleases } from '@/services/mangadex';
+import { listNewReleases } from '@/services/suwayomi';
 
 export function useNewReleases(limit = 12) {
   return useQuery({

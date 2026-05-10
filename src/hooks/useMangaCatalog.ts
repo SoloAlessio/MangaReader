@@ -1,11 +1,9 @@
 // src/hooks/useMangaCatalog.ts
 import { useQuery } from '@tanstack/react-query';
-import { listManga, type ListOptions, type ListResult } from '@/services/mangadex';
+import { listManga, type ListOptions, type ListResult } from '@/services/suwayomi';
 
 /**
- * @param enabled — quando false, salta la query (utile per evitare di fare
- * GET /manga senza filtri se opts.ids è un array vuoto, che restituirebbe
- * tutto il catalogo)
+ * @param enabled — quando false, salta la query (utile per opts.ids vuoti).
  */
 export function useMangaCatalog(opts: ListOptions = {}, enabled = true) {
   return useQuery<ListResult>({
