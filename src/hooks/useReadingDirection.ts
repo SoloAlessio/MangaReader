@@ -2,9 +2,12 @@
 import { useUiStore } from '@/store/uiStore';
 import type { Manga, ReadingDirection } from '@/types/manga';
 
-export function useReadingDirection(manga: Pick<Manga, 'originalLanguage'> | undefined): ReadingDirection {
+/**
+ * Default RTL: il source MangaWorld ospita ~95% manga giapponesi.
+ * L'utente può forzare ltr/rtl via DirectionToggle (uiStore.readerDirectionOverride).
+ */
+export function useReadingDirection(_manga: Pick<Manga, 'id'> | undefined): ReadingDirection {
   const override = useUiStore((s) => s.readerDirectionOverride);
   if (override) return override;
-  if (!manga) return 'rtl';
-  return manga.originalLanguage === 'ja' ? 'rtl' : 'ltr';
+  return 'rtl';
 }
