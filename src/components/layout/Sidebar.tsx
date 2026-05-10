@@ -7,7 +7,7 @@ import { ThemeToggle } from './ThemeToggle';
 
 export function Sidebar() {
   return (
-    <aside className="hidden lg:flex flex-col gap-[18px] py-6 px-[18px] border-r border-text-primary/[0.06] overflow-y-auto bg-[linear-gradient(180deg,rgb(var(--surface-1))_0%,rgb(var(--surface-2))_100%)]">
+    <aside className="hidden lg:flex flex-col gap-[18px] py-6 px-[18px] border-r border-text-primary/[0.06] overflow-y-auto bg-bg">
       <Logo />
       <SideNav />
       <div className="h-px bg-text-primary/[0.08]" />

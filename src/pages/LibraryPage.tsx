@@ -1,6 +1,7 @@
 // src/pages/LibraryPage.tsx
 import { useMemo, useState } from 'react';
 import { useLibraryStore } from '@/store/libraryStore';
+import { useChapterCountStore } from '@/store/chapterCountStore';
 import { useMangaCatalog } from '@/hooks/useMangaCatalog';
 import { LibraryToolbar, type LibFilter } from '@/components/library/LibraryToolbar';
 import { LibraryGrid, type LibraryEntry } from '@/components/library/LibraryGrid';
@@ -13,6 +14,7 @@ import { useUiStore } from '@/store/uiStore';
 export default function LibraryPage() {
   const savedIds = useLibraryStore((s) => s.savedIds);
   const progress = useLibraryStore((s) => s.progress);
+  const getCount = useChapterCountStore((s) => s.getCount);
   const numericIds = useMemo(
     () => savedIds.map((id) => parseInt(id, 10)).filter((n) => Number.isFinite(n)),
     [savedIds],
@@ -33,8 +35,16 @@ export default function LibraryPage() {
     if (filter === 'all') return entries;
     if (filter === 'reading')   return entries.filter((e) => e.progress != null);
     if (filter === 'unstarted') return entries.filter((e) => e.progress == null);
-    return entries; // 'completed' richiederebbe sapere total chapters; in v1 trattato come empty
-  }, [entries, filter]);
+    if (filter === 'completed') {
+      return entries.filter((e) => {
+        if (!e.progress) return false;
+        const totalChapters = getCount(String(e.manga.id));
+        const lastChapterNumber = parseInt(e.progress.lastChapterId, 10);
+        return totalChapters !== undefined && lastChapterNumber >= totalChapters - 1;
+      });
+    }
+    return entries;
+  }, [entries, filter, getCount]);
 
   return (
     <div className="px-9 py-9 max-w-[1280px] mx-auto">

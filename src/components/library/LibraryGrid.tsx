@@ -2,6 +2,7 @@
 import { motion } from 'framer-motion';
 import { LibraryCard } from './LibraryCard';
 import { stagger } from '@/lib/motion';
+import { useChapterCountStore } from '@/store/chapterCountStore';
 import type { Manga } from '@/types/manga';
 import type { ProgressEntry } from '@/store/libraryStore';
 
@@ -13,6 +14,8 @@ export interface LibraryEntry {
 interface LibraryGridProps { entries: LibraryEntry[] }
 
 export function LibraryGrid({ entries }: LibraryGridProps) {
+  const getCount = useChapterCountStore((s) => s.getCount);
+
   return (
     <motion.div
       initial="hidden"
@@ -21,10 +24,16 @@ export function LibraryGrid({ entries }: LibraryGridProps) {
       className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-5"
     >
       {entries.map((e) => {
-        const status = !e.progress
-          ? 'unstarted' as const
-          : 'reading' as const; // we don't know the total chapters → cap at 'reading'
-        const pct = e.progress ? Math.min(1, e.progress.lastPage / 100) : 0;
+        if (!e.progress) {
+          return <LibraryCard key={e.manga.id} manga={e.manga} progress={0} status="unstarted" />;
+        }
+
+        const totalChapters = getCount(String(e.manga.id));
+        const lastChapterNumber = parseInt(e.progress.lastChapterId, 10);
+        const isCompleted = totalChapters !== undefined && lastChapterNumber >= totalChapters - 1;
+        const status = isCompleted ? ('completed' as const) : ('reading' as const);
+        const pct = Math.min(1, e.progress.lastPage / 100);
+
         return <LibraryCard key={e.manga.id} manga={e.manga} progress={pct} status={status} />;
       })}
     </motion.div>
