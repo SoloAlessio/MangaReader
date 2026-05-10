@@ -21,6 +21,21 @@ interface LibraryState {
   clearProgress: (mangaId: string) => void;
 }
 
+/**
+ * Esportata per essere testabile in isolamento.
+ * Gli UUID MangaDex salvati in v1 non risolvono più con Suwayomi (IDs ora
+ * numerici). Azzeriamo savedIds e progress al primo avvio post-migrazione.
+ */
+export function migrateLibraryV1toV2(
+  _persistedState: unknown,
+  fromVersion: number,
+): Partial<LibraryState> {
+  if (fromVersion < 2) {
+    return { savedIds: [], progress: {} };
+  }
+  return _persistedState as Partial<LibraryState>;
+}
+
 export const useLibraryStore = create<LibraryState>()(
   persist(
     (set, get) => ({
@@ -58,7 +73,8 @@ export const useLibraryStore = create<LibraryState>()(
     }),
     {
       name: 'yomi:library',
-      version: 1,
+      version: 2,
+      migrate: migrateLibraryV1toV2,
       storage: createJSONStorage(() => localStorage),
     },
   ),

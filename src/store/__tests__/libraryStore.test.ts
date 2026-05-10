@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { useLibraryStore } from '../libraryStore';
+import { useLibraryStore, migrateLibraryV1toV2 } from '../libraryStore';
 
 describe('libraryStore', () => {
   beforeEach(() => {
@@ -51,5 +51,19 @@ describe('libraryStore', () => {
       expect.objectContaining({ b: expect.any(Object) }),
     );
     expect(useLibraryStore.getState().progress.a).toBeUndefined();
+  });
+});
+
+describe('migrateLibraryV1toV2', () => {
+  it('azzera savedIds e progress quando fromVersion < 2', () => {
+    const old = {
+      savedIds: ['d1c0d3f9-f359-467c-8474-0b2ea8e06f3d'],
+      progress: { 'old-uuid': { lastChapterId: 'cuid', lastPage: 5, updatedAt: '2024-01-01T00:00:00Z' } },
+    };
+    expect(migrateLibraryV1toV2(old, 1)).toEqual({ savedIds: [], progress: {} });
+  });
+  it('preserva lo stato quando fromVersion >= 2', () => {
+    const current = { savedIds: ['1'], progress: {} };
+    expect(migrateLibraryV1toV2(current, 2)).toBe(current);
   });
 });
