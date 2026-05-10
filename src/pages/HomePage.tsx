@@ -1,5 +1,5 @@
 // src/pages/HomePage.tsx
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Hero } from '@/components/home/Hero';
 import { Shelf, ShelfGrid } from '@/components/home/Shelf';
 import { ContinueCard } from '@/components/home/ContinueCard';
@@ -7,6 +7,7 @@ import { TrendingCard } from '@/components/home/TrendingCard';
 import { NewItem } from '@/components/home/NewItem';
 import { GenreCard } from '@/components/home/GenreCard';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { WorkInProgress } from '@/components/home/WorkInProgress';
 import { useTrending } from '@/hooks/useTrending';
 import { useNewReleases } from '@/hooks/useNewReleases';
 import { useLibraryStore } from '@/store/libraryStore';
@@ -24,6 +25,7 @@ const GENRES = [
 const RECENT_LABELS: Record<number, string> = { 0: 'Oggi', 1: 'Ieri', 2: '2 giorni fa', 3: '3 giorni fa' };
 
 export default function HomePage() {
+  const [params] = useSearchParams();
   const trending = useTrending(5);
   const newRel = useNewReleases(6);
   const progressMap = useLibraryStore((s) => s.progress);
@@ -38,6 +40,21 @@ export default function HomePage() {
     { ids: continueIds },
     continueIds.length > 0,
   );
+
+  const section = params.get('trending') !== null ? 'trending'
+    : params.get('new') !== null ? 'new'
+    : params.get('history') !== null ? 'history'
+    : null;
+
+  if (section === 'trending') {
+    return <WorkInProgress title="Tendenze" description="Le manga più lette al momento" emoji="🔥" />;
+  }
+  if (section === 'new') {
+    return <WorkInProgress title="Nuove uscite" description="I capitoli più recenti" emoji="✨" />;
+  }
+  if (section === 'history') {
+    return <WorkInProgress title="Cronologia" description="Quello che hai letto di recente" emoji="📖" />;
+  }
   const continueData = continueCatalog.data?.data ?? [];
 
   return (

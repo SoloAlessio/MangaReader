@@ -23,7 +23,6 @@ export function SearchOverlay() {
   // rispecchiano una "session" di ricerca, non state derivato.
   useEffect(() => {
     if (open) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setQuery('');
       setFocusedIdx(0);
       setTimeout(() => inputRef.current?.focus(), 80);
@@ -31,7 +30,6 @@ export function SearchOverlay() {
   }, [open]);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setFocusedIdx(0);
   }, [results]);
 

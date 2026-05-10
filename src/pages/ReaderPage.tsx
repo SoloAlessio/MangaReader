@@ -80,6 +80,10 @@ export default function ReaderPage() {
 
   const [showEnd, setShowEnd] = useState(false);
 
+  useEffect(() => {
+    setShowEnd(false);
+  }, [chapterId]);
+
   const goNext = useCallback(() => {
     if (page < totalPages) {
       goToPage(page + 1);
