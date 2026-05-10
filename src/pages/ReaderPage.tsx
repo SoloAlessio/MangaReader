@@ -96,6 +96,19 @@ export default function ReaderPage() {
     if (page > 1) goToPage(page - 1);
   }, [page, goToPage]);
 
+  const goToPrevChapter = useCallback(() => {
+    const prevChapter = currentChapterIndex >= 0 ? sortedChapters[currentChapterIndex - 1] : null;
+    if (prevChapter) {
+      navigate(`/reader/${mangaId}/${prevChapter.id}?page=1`);
+    }
+  }, [currentChapterIndex, sortedChapters, mangaId, navigate]);
+
+  const goToNextChapter = useCallback(() => {
+    if (nextChapter) {
+      navigate(`/reader/${mangaId}/${nextChapter.id}?page=1`);
+    }
+  }, [nextChapter, mangaId, navigate]);
+
   // Mappatura tasti freccia in base alla direzione.
   // Priorità ESC: 1) chiudi end-panel, 2) esci da focus mode,
   // 3) esci da fullscreen, 4) torna indietro.
@@ -240,6 +253,26 @@ export default function ReaderPage() {
           currentIdx={idx}
           onSelect={(i) => goToPage(i + 1)}
         />
+        {page === 1 && (
+          <div className="flex gap-3 justify-center">
+            {currentChapterIndex > 0 && (
+              <button
+                onClick={goToPrevChapter}
+                className="px-4 py-2 text-xs font-semibold text-white bg-white/10 hover:bg-white/20 rounded-full transition-colors"
+              >
+                ← Capitolo precedente
+              </button>
+            )}
+            {nextChapter && page >= totalPages && (
+              <button
+                onClick={goToNextChapter}
+                className="px-4 py-2 text-xs font-semibold text-white bg-white/10 hover:bg-white/20 rounded-full transition-colors"
+              >
+                Prossimo capitolo →
+              </button>
+            )}
+          </div>
+        )}
       </motion.footer>
     </>
   );
