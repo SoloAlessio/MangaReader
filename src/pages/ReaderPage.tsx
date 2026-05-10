@@ -51,15 +51,6 @@ export default function ReaderPage() {
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
   usePrefetchPage(urls, idx, isMobile ? 1 : 2);
 
-  // Salva il progresso ogni volta che la pagina cambia
-  useEffect(() => {
-    if (chapterId !== undefined && totalPages > 0 && idx >= 0 && idx < totalPages) {
-      save(String(chapterId), page);
-    }
-  }, [chapterId, page, idx, totalPages, save]);
-
-  useEffect(() => () => flush(), [flush]);
-
   // Capitoli per next/prev
   const sortedChapters = useMemo(() => {
     if (!chaptersResp) return [];
@@ -68,6 +59,15 @@ export default function ReaderPage() {
   const currentChapterIndex = sortedChapters.findIndex((c) => c.id === chapterId);
   const nextChapter = currentChapterIndex >= 0 ? sortedChapters[currentChapterIndex + 1] : null;
   const currentChapter = currentChapterIndex >= 0 ? sortedChapters[currentChapterIndex] : null;
+
+  // Salva il progresso ogni volta che la pagina cambia
+  useEffect(() => {
+    if (chapterId !== undefined && totalPages > 0 && idx >= 0 && idx < totalPages) {
+      save(String(chapterId), page, currentChapter?.number);
+    }
+  }, [chapterId, page, idx, totalPages, save, currentChapter?.number]);
+
+  useEffect(() => () => flush(), [flush]);
 
   const goToPage = useCallback(
     (target: number) => {

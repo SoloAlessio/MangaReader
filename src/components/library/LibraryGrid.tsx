@@ -29,10 +29,14 @@ export function LibraryGrid({ entries }: LibraryGridProps) {
         }
 
         const totalChapters = getCount(String(e.manga.id));
-        const lastChapterNumber = parseInt(e.progress.lastChapterId, 10);
+        const lastChapterNumber = parseFloat(e.progress.lastChapterNumber || '0');
         const isCompleted = totalChapters !== undefined && lastChapterNumber >= totalChapters - 1;
         const status = isCompleted ? ('completed' as const) : ('reading' as const);
-        const pct = Math.min(1, e.progress.lastPage / 100);
+
+        // Calcola percentuale: capitoli letti / capitoli totali
+        const pct = totalChapters && totalChapters > 0
+          ? Math.min(1, lastChapterNumber / totalChapters)
+          : 0;
 
         return <LibraryCard key={e.manga.id} manga={e.manga} progress={pct} status={status} />;
       })}

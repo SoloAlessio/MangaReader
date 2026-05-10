@@ -13,8 +13,8 @@ export function useReadingProgress(mangaId: string | undefined) {
   const debouncedSave = useMemo(
     () =>
       debounce(
-        (...args: [chapterId: string, page: number]) =>
-          mangaId && setProgress(mangaId, args[0], args[1]),
+        (...args: [chapterId: string, page: number, chapterNumber?: string]) =>
+          mangaId && setProgress(mangaId, args[0], args[1], args[2]),
         PROGRESS_DEBOUNCE_MS,
       ),
     [mangaId, setProgress],
@@ -26,7 +26,8 @@ export function useReadingProgress(mangaId: string | undefined) {
 
   // Stable refs (debouncedSave è memoizzato → save/flush sono stabili).
   const save = useCallback(
-    (chapterId: string, page: number) => debouncedSave(chapterId, page),
+    (chapterId: string, page: number, chapterNumber?: string) =>
+      debouncedSave(chapterId, page, chapterNumber),
     [debouncedSave],
   );
   const flush = useCallback(() => debouncedSave.flush(), [debouncedSave]);

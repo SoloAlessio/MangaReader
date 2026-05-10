@@ -4,6 +4,7 @@ import { persist, createJSONStorage } from 'zustand/middleware';
 
 export interface ProgressEntry {
   lastChapterId: string;
+  lastChapterNumber: string;
   lastPage: number;
   updatedAt: string;
 }
@@ -16,7 +17,7 @@ interface LibraryState {
   remove: (id: string) => void;
   toggle: (id: string) => void;
   isInLibrary: (id: string) => boolean;
-  setProgress: (mangaId: string, chapterId: string, page: number) => void;
+  setProgress: (mangaId: string, chapterId: string, page: number, chapterNumber?: string) => void;
   getProgress: (mangaId: string) => ProgressEntry | null;
   clearProgress: (mangaId: string) => void;
 }
@@ -56,11 +57,16 @@ export const useLibraryStore = create<LibraryState>()(
         ),
       isInLibrary: (id) => get().savedIds.includes(id),
 
-      setProgress: (mangaId, chapterId, page) =>
+      setProgress: (mangaId, chapterId, page, chapterNumber) =>
         set((s) => ({
           progress: {
             ...s.progress,
-            [mangaId]: { lastChapterId: chapterId, lastPage: page, updatedAt: new Date().toISOString() },
+            [mangaId]: {
+              lastChapterId: chapterId,
+              lastChapterNumber: chapterNumber ?? s.progress[mangaId]?.lastChapterNumber ?? '0',
+              lastPage: page,
+              updatedAt: new Date().toISOString(),
+            },
           },
         })),
       getProgress: (mangaId) => get().progress[mangaId] ?? null,

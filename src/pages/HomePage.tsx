@@ -76,7 +76,7 @@ export default function HomePage() {
                 key={m.id}
                 manga={m}
                 chapterId={entry.lastChapterId}
-                chapterNumber={entry.lastChapterId}
+                chapterNumber={entry.lastChapterNumber ?? entry.lastChapterId}
                 page={entry.lastPage}
                 lastReadLabel={RECENT_LABELS[i] ?? 'Recente'}
               />
