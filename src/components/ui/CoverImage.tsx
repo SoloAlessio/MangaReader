@@ -1,36 +1,33 @@
 // src/components/ui/CoverImage.tsx
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import { motion, type HTMLMotionProps } from 'framer-motion';
-import { coverUrlFor, type CoverSize } from '@/services/mangadex';
 import type { Manga } from '@/types/manga';
 import { cn } from '@/lib/cn';
 import { Skeleton } from './Skeleton';
 
+type CoverSize = 'sm' | 'md' | 'lg' | 'xl';
+
 interface CoverImageProps extends Omit<HTMLMotionProps<'img'>, 'src'> {
-  manga: Pick<Manga, 'id' | 'coverFile' | 'title' | 'jp' | 'genres'>;
+  manga: Pick<Manga, 'id' | 'thumbnailUrl' | 'title' | 'jp' | 'genres'>;
   size: CoverSize;
   rounded?: string;
 }
 
-/**
- * Picks a single kanji to display as fallback.
- * Priority: first char of jp title → first char of title.
- */
 function fallbackKanji(manga: Pick<Manga, 'jp' | 'title'>): string {
   if (manga.jp && manga.jp.length > 0) return manga.jp[0]!;
   if (manga.title && manga.title.length > 0) return manga.title[0]!;
   return '読';
 }
 
-/** Stable color picked by manga.id hash, from a curated palette. */
-function fallbackHue(id: string): number {
+function fallbackHue(id: number): number {
+  const s = String(id);
   let h = 0;
-  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
   return h % 360;
 }
 
-export function CoverImage({ manga, size, rounded = 'rounded-md', className, ...rest }: CoverImageProps) {
-  const url = useMemo(() => coverUrlFor(manga, size), [manga, size]);
+export function CoverImage({ manga, rounded = 'rounded-md', className, ...rest }: CoverImageProps) {
+  const url = manga.thumbnailUrl;
   const [state, setState] = useState<'loading' | 'loaded' | 'error'>(url ? 'loading' : 'error');
 
   if (state === 'error' || !url) {
