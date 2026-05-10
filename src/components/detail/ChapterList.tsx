@@ -8,8 +8,8 @@ import type { Chapter } from '@/types/manga';
 interface ChapterListProps {
   chapters: Chapter[] | undefined;
   isLoading: boolean;
-  mangaId: string;
-  currentChapterId: string | null;
+  mangaId: number;
+  currentChapterId: string | null;     // resta string (chiave libraryStore)
 }
 
 export function ChapterList({ chapters, isLoading, mangaId, currentChapterId }: ChapterListProps) {
@@ -24,7 +24,7 @@ export function ChapterList({ chapters, isLoading, mangaId, currentChapterId }: 
   }, [chapters, order]);
 
   const currentIdx = currentChapterId
-    ? sorted.findIndex((c) => c.id === currentChapterId)
+    ? sorted.findIndex((c) => String(c.id) === currentChapterId)
     : -1;
 
   return (
@@ -60,7 +60,7 @@ export function ChapterList({ chapters, isLoading, mangaId, currentChapterId }: 
               key={c.id}
               chapter={c}
               mangaId={mangaId}
-              isCurrent={c.id === currentChapterId}
+              isCurrent={String(c.id) === currentChapterId}
               isRead={currentIdx >= 0 && (order === 'desc' ? i > currentIdx : i < currentIdx)}
             />
           ))

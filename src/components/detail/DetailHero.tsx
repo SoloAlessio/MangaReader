@@ -12,14 +12,15 @@ import type { Manga } from '@/types/manga';
 interface DetailHeroProps {
   manga: Manga;
   totalChapters: number;
-  firstChapterId: string | null;
+  firstChapterId: number | null;
 }
 
 export function DetailHero({ manga, totalChapters, firstChapterId }: DetailHeroProps) {
   const navigate = useNavigate();
-  const isInLibrary = useLibraryStore((s) => s.isInLibrary(manga.id));
+  const mangaIdStr = String(manga.id);
+  const isInLibrary = useLibraryStore((s) => s.isInLibrary(mangaIdStr));
   const toggleLib = useLibraryStore((s) => s.toggle);
-  const progress = useLibraryStore((s) => s.progress[manga.id] ?? null);
+  const progress = useLibraryStore((s) => s.progress[mangaIdStr] ?? null);
   const { push } = useToast();
 
   const stamp = manga.jp[0] ?? manga.title[0] ?? '読';
@@ -33,7 +34,7 @@ export function DetailHero({ manga, totalChapters, firstChapterId }: DetailHeroP
   };
 
   const onToggleLibrary = () => {
-    toggleLib(manga.id);
+    toggleLib(mangaIdStr);
     if (isInLibrary) {
       push(`"${manga.title}" rimosso dalla libreria`);
     } else {
@@ -59,7 +60,7 @@ export function DetailHero({ manga, totalChapters, firstChapterId }: DetailHeroP
         <div className="inline-flex items-center gap-2 text-[11.5px] font-semibold text-vermilion tracking-[0.14em] uppercase mb-2.5">
           <span className="font-jp font-bold tracking-normal">{manga.genres[0] ?? '—'}</span>
           <span>·</span><span>{manga.year ?? '—'}</span>
-          <span>·</span><span>{manga.status === 'ongoing' ? 'In corso' : manga.status === 'completed' ? 'Completato' : manga.status === 'hiatus' ? 'In pausa' : 'Cancellato'}</span>
+          <span>·</span><span>{manga.status === 'ongoing' ? 'In corso' : manga.status === 'completed' ? 'Completato' : manga.status === 'hiatus' ? 'In pausa' : manga.status === 'cancelled' ? 'Cancellato' : '—'}</span>
         </div>
 
         {manga.jp && (
@@ -78,38 +79,25 @@ export function DetailHero({ manga, totalChapters, firstChapterId }: DetailHeroP
         </div>
 
         <div className="flex flex-wrap gap-7 mb-6 px-[22px] py-4 bg-surface-1 rounded-lg border border-text-primary/[0.06]">
-          {manga.ratingScore != null && (
-            <div className="flex flex-col gap-0.5">
-              <span className="font-serif text-[22px] font-semibold -tracking-[0.02em] text-vermilion">★ {manga.ratingScore.toFixed(1)}</span>
-              <span className="text-[11px] text-text-tertiary tracking-[0.04em] uppercase">Voto</span>
-            </div>
-          )}
-          <div className="w-px bg-text-primary/10" />
           <div className="flex flex-col gap-0.5">
             <span className="font-serif text-[22px] font-semibold -tracking-[0.02em]">{totalChapters}</span>
             <span className="text-[11px] text-text-tertiary tracking-[0.04em] uppercase">Capitoli</span>
           </div>
-          {manga.followedCount != null && (
-            <>
-              <div className="w-px bg-text-primary/10" />
-              <div className="flex flex-col gap-0.5">
-                <span className="font-serif text-[22px] font-semibold -tracking-[0.02em]">
-                  {manga.followedCount.toLocaleString('it-IT')}
-                </span>
-                <span className="text-[11px] text-text-tertiary tracking-[0.04em] uppercase">Follower</span>
-              </div>
-            </>
-          )}
           <div className="w-px bg-text-primary/10" />
           <div className="flex flex-col gap-0.5">
-            <span className="font-serif text-[22px] font-semibold -tracking-[0.02em]">{manga.year ?? '—'}</span>
-            <span className="text-[11px] text-text-tertiary tracking-[0.04em] uppercase">Anno</span>
+            <span className="font-serif text-[22px] font-semibold -tracking-[0.02em]">{manga.genres[0] ?? '—'}</span>
+            <span className="text-[11px] text-text-tertiary tracking-[0.04em] uppercase">Genere</span>
+          </div>
+          <div className="w-px bg-text-primary/10" />
+          <div className="flex flex-col gap-0.5">
+            <span className="font-serif text-[22px] font-semibold -tracking-[0.02em]">IT</span>
+            <span className="text-[11px] text-text-tertiary tracking-[0.04em] uppercase">Lingua</span>
           </div>
         </div>
 
         <div className="flex flex-wrap gap-2.5 mt-auto">
           <Button variant="primary" leftIcon={Play} onClick={onPrimary} disabled={!firstChapterId}>
-            {progress ? `Continua dal Cap. ${progress.lastChapterId.slice(0, 4)}` : firstChapterId ? 'Inizia a leggere' : 'Nessun capitolo IT'}
+            {progress ? 'Continua' : firstChapterId ? 'Inizia a leggere' : 'Nessun capitolo IT'}
           </Button>
           <Button
             variant="outline"

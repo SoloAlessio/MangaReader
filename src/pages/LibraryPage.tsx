@@ -13,16 +13,20 @@ import { useUiStore } from '@/store/uiStore';
 export default function LibraryPage() {
   const savedIds = useLibraryStore((s) => s.savedIds);
   const progress = useLibraryStore((s) => s.progress);
+  const numericIds = useMemo(
+    () => savedIds.map((id) => parseInt(id, 10)).filter((n) => Number.isFinite(n)),
+    [savedIds],
+  );
   const { data, isLoading } = useMangaCatalog(
-    { ids: savedIds, limit: 60 },
-    savedIds.length > 0,
+    { ids: numericIds },
+    numericIds.length > 0,
   );
   const openSearch = useUiStore((s) => s.openSearch);
   const [filter, setFilter] = useState<LibFilter>('all');
 
   const entries: LibraryEntry[] = useMemo(() => {
     if (!data) return [];
-    return data.data.map((m) => ({ manga: m, progress: progress[m.id] ?? null }));
+    return data.data.map((m) => ({ manga: m, progress: progress[String(m.id)] ?? null }));
   }, [data, progress]);
 
   const filtered = useMemo(() => {

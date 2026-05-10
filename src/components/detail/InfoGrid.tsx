@@ -8,6 +8,7 @@ const STATUS_LABEL: Record<Manga['status'], string> = {
   completed: 'Completato',
   hiatus: 'In pausa',
   cancelled: 'Cancellato',
+  unknown: 'Sconosciuto',
 };
 
 export function InfoGrid({ manga }: InfoGridProps) {
@@ -15,8 +16,8 @@ export function InfoGrid({ manga }: InfoGridProps) {
     ['Autore', manga.author],
     ['Pubblicato', String(manga.year ?? '—')],
     ['Stato', STATUS_LABEL[manga.status], manga.status === 'completed' ? 'end' : 'live'],
-    ['Lingua originale', manga.originalLanguage.toUpperCase()],
-    ['Sorgente', 'mangadex.org', 'mono'],
+    ['Genere', manga.genres[0] ?? '—'],
+    ['Sorgente', 'mangaworld.mx', 'mono'],
     ['Lingua lettura', 'Italiano'],
   ];
 

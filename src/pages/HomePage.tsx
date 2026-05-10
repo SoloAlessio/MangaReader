@@ -28,13 +28,14 @@ export default function HomePage() {
   const newRel = useNewReleases(6);
   const progressMap = useLibraryStore((s) => s.progress);
 
-  const continueIds = Object.entries(progressMap)
+  const continueIds: number[] = Object.entries(progressMap)
     .sort(([, a], [, b]) => b.updatedAt.localeCompare(a.updatedAt))
     .slice(0, 4)
-    .map(([id]) => id);
+    .map(([id]) => parseInt(id, 10))
+    .filter((n) => Number.isFinite(n));
 
   const continueCatalog = useMangaCatalog(
-    { ids: continueIds, limit: 4 },
+    { ids: continueIds },
     continueIds.length > 0,
   );
   const continueData = continueCatalog.data?.data ?? [];
@@ -52,13 +53,13 @@ export default function HomePage() {
       >
         <ShelfGrid cols="grid-cols-1 md:grid-cols-2">
           {continueData.map((m, i) => {
-            const entry = progressMap[m.id]!;
+            const entry = progressMap[String(m.id)]!;
             return (
               <ContinueCard
                 key={m.id}
                 manga={m}
                 chapterId={entry.lastChapterId}
-                chapterNumber={entry.lastChapterId.slice(0, 4)}
+                chapterNumber={entry.lastChapterId}
                 page={entry.lastPage}
                 lastReadLabel={RECENT_LABELS[i] ?? 'Recente'}
               />
@@ -102,7 +103,7 @@ export default function HomePage() {
         <div className="text-[13px] text-text-secondary leading-[1.5]">
           <strong className="text-text-primary">Yomi</strong> — un browser per leggere, non per essere distratti.
           <br />
-          Sorgente: <span className="font-mono text-[11.5px] inline-block px-2.5 py-0.5 bg-surface-1 border border-text-primary/[0.08] rounded-full">api.mangadex.org</span>
+          Sorgente: <span className="font-mono text-[11.5px] inline-block px-2.5 py-0.5 bg-surface-1 border border-text-primary/[0.08] rounded-full">localhost:4567 (Suwayomi)</span>
         </div>
       </footer>
     </div>

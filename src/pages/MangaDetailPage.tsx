@@ -1,5 +1,5 @@
 // src/pages/MangaDetailPage.tsx
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
 import { DetailHero } from '@/components/detail/DetailHero';
 import { SynopsisBlock } from '@/components/detail/SynopsisBlock';
@@ -10,13 +10,14 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { useManga } from '@/hooks/useManga';
 import { useChapters } from '@/hooks/useChapters';
 import { useLibraryStore } from '@/store/libraryStore';
+import { useNumericParam } from '@/lib/useNumericParam';
 
 export default function MangaDetailPage() {
-  const { id } = useParams<{ id: string }>();
+  const id = useNumericParam('id');
   const navigate = useNavigate();
   const { data: manga, isLoading: loadingManga, error } = useManga(id);
   const { data: chaptersResp, isLoading: loadingChapters } = useChapters(id);
-  const progress = useLibraryStore((s) => (id ? s.progress[id] : null));
+  const progress = useLibraryStore((s) => (id !== undefined ? s.progress[String(id)] ?? null : null));
 
   if (error) {
     return (
@@ -51,7 +52,8 @@ export default function MangaDetailPage() {
   }
 
   const chapters = chaptersResp?.data ?? [];
-  const firstChapterId = chapters[chapters.length - 1]?.id ?? null; // sorted desc, last = oldest = "start"
+  // Suwayomi ritorna ASC (oldest first), quindi il primo capitolo è chapters[0]
+  const firstChapterId = chapters[0]?.id ?? null;
   const currentChapterId = progress?.lastChapterId ?? null;
 
   return (

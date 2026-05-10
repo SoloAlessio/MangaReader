@@ -6,7 +6,7 @@ import type { Chapter } from '@/types/manga';
 
 interface ChapterRowProps {
   chapter: Chapter;
-  mangaId: string;
+  mangaId: number;
   isCurrent: boolean;
   isRead: boolean;
 }

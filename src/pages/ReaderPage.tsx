@@ -21,7 +21,9 @@ import { EndOfChapterPanel } from '@/components/reader/EndOfChapterPanel';
 import { FocusExitButton } from '@/components/reader/FocusExitButton';
 
 export default function ReaderPage() {
-  const { mangaId, chapterId } = useParams<{ mangaId: string; chapterId: string }>();
+  const { mangaId: mangaIdRaw, chapterId: chapterIdRaw } = useParams<{ mangaId: string; chapterId: string }>();
+  const mangaId = mangaIdRaw ? parseInt(mangaIdRaw, 10) : undefined;
+  const chapterId = chapterIdRaw ? parseInt(chapterIdRaw, 10) : undefined;
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
   const { push: pushToast } = useToast();
@@ -37,17 +39,11 @@ export default function ReaderPage() {
   const zoom = useUiStore((s) => s.readerZoom);
   const focus = useUiStore((s) => s.readerFocus);
 
-  const { save, flush } = useReadingProgress(mangaId);
+  const { save, flush } = useReadingProgress(mangaId !== undefined ? String(mangaId) : undefined);
 
-  const urls = useMemo(() => {
-    if (!pagesData) return [];
-    return pagesData.files.map((f) => `${pagesData.baseUrl}/data/${pagesData.hash}/${f}`);
-  }, [pagesData]);
-
-  const thumbUrls = useMemo(() => {
-    if (!pagesData) return [];
-    return pagesData.dataSaverFiles.map((f) => `${pagesData.baseUrl}/data-saver/${pagesData.hash}/${f}`);
-  }, [pagesData]);
+  const urls = useMemo(() => pagesData?.urls ?? [], [pagesData]);
+  // Suwayomi non espone data-saver thumb separati: usiamo gli stessi URL.
+  const thumbUrls = urls;
 
   const totalPages = urls.length;
 
@@ -57,8 +53,8 @@ export default function ReaderPage() {
 
   // Salva il progresso ogni volta che la pagina cambia
   useEffect(() => {
-    if (chapterId && totalPages > 0 && idx >= 0 && idx < totalPages) {
-      save(chapterId, page);
+    if (chapterId !== undefined && totalPages > 0 && idx >= 0 && idx < totalPages) {
+      save(String(chapterId), page);
     }
   }, [chapterId, page, idx, totalPages, save]);
 
@@ -141,7 +137,7 @@ export default function ReaderPage() {
   useEffect(() => {
     const e = pagesError as { status?: number; message?: string } | null;
     if (e?.status === 429) {
-      pushToast('MangaDex chiede di rallentare un attimo…', '遅');
+      pushToast('Suwayomi chiede di rallentare un attimo…', '遅');
     }
   }, [pagesError, pushToast]);
 
@@ -220,9 +216,9 @@ export default function ReaderPage() {
 
         {showEnd && (
           <EndOfChapterPanel
-            mangaId={mangaId!}
+            mangaId={String(mangaId!)}
             chapterNumber={currentChapter?.number ?? '—'}
-            nextChapterId={nextChapter?.id ?? null}
+            nextChapterId={nextChapter ? String(nextChapter.id) : null}
             onDismiss={() => setShowEnd(false)}
           />
         )}

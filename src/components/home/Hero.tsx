@@ -63,7 +63,7 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="text-[17px] leading-[1.55] text-text-secondary max-w-[480px] mb-8"
           >
-            Catalogo italiano completo da MangaWorld. Tutti i capitoli, dal primo all'ultimo. Solo le pagine che vuoi leggere.
+            Catalogo italiano completo da MangaWorld. Tutti i capitoli, dal primo all&apos;ultimo. Solo le pagine che vuoi leggere.
           </motion.p>
 
           <motion.div
