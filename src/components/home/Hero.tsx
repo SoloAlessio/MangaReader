@@ -5,7 +5,6 @@ import { motion } from 'framer-motion';
 import { lineRise } from '@/lib/motion';
 import { useLibraryStore } from '@/store/libraryStore';
 import { useManga } from '@/hooks/useManga';
-import { useMangaCatalog } from '@/hooks/useMangaCatalog';
 import { useUiStore } from '@/store/uiStore';
 import { Button } from '@/components/ui/Button';
 import { HeroCovers } from './HeroCovers';
@@ -20,9 +19,10 @@ export function Hero() {
   );
   const lastMangaId = lastEntries[0]?.[0];
   const lastEntry = lastEntries[0]?.[1];
-  const { data: lastManga } = useManga(lastMangaId);
-
-  const catalog = useMangaCatalog({ limit: 1 });
+  const lastMangaIdNum = lastMangaId ? Number(lastMangaId) : undefined;
+  const { data: lastManga } = useManga(
+    Number.isFinite(lastMangaIdNum) ? lastMangaIdNum : undefined,
+  );
 
   const onPrimary = () => {
     if (lastMangaId && lastEntry) {
@@ -42,7 +42,7 @@ export function Hero() {
         className="inline-flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 bg-surface-1 border border-text-primary/[0.08] rounded-full text-xs text-text-secondary mb-[18px] font-medium"
       >
         <span className="bg-vermilion text-bg font-jp font-bold px-2.5 py-0.5 rounded-full text-[11px]">特集</span>
-        <span>In primo piano · settimana del 7 maggio</span>
+        <span>In primo piano · MangaWorld</span>
       </motion.div>
 
       <div className="grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
@@ -63,7 +63,7 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="text-[17px] leading-[1.55] text-text-secondary max-w-[480px] mb-8"
           >
-            Un browser dedicato alla lettura. Catalogo italiano, mirror auto-rilevati, ad-blocker integrato. Solo le pagine che vuoi leggere.
+            Catalogo italiano completo da MangaWorld. Tutti i capitoli, dal primo all'ultimo. Solo le pagine che vuoi leggere.
           </motion.p>
 
           <motion.div
@@ -73,7 +73,7 @@ export function Hero() {
           >
             <Button variant="primary" leftIcon={Play} onClick={onPrimary}>
               {lastManga && lastEntry
-                ? `Riprendi da ${lastManga.title} — Cap. ${lastEntry.lastChapterId.slice(0, 4)}`
+                ? `Riprendi da ${lastManga.title}`
                 : 'Esplora il catalogo'}
             </Button>
             <Button variant="outline" leftIcon={Search} onClick={openSearch}>
@@ -84,7 +84,7 @@ export function Hero() {
             </Link>
           </motion.div>
 
-          <HeroMeta totalManga={catalog.data?.total} />
+          <HeroMeta />
         </div>
 
         <HeroCovers />

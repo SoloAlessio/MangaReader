@@ -14,7 +14,7 @@ const POSITIONS = [
 ];
 
 export function HeroCovers() {
-  const featured = useMangaCatalog({ ids: FEATURED_IDS, limit: 3 });
+  const featured = useMangaCatalog({ ids: FEATURED_IDS }, FEATURED_IDS.length > 0);
   const trending = useTrending(3);
 
   // fallback: se i FEATURED_IDS non tornano nulla (es. non disponibili in IT), usa top trending

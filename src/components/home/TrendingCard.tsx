@@ -29,12 +29,6 @@ export function TrendingCard({ manga, rank }: TrendingCardProps) {
             {manga.title}
           </div>
           <div className="flex items-center gap-2 text-[11.5px] text-text-tertiary">
-            {manga.ratingScore != null && (
-              <>
-                <span className="text-vermilion font-semibold">★ {manga.ratingScore.toFixed(1)}</span>
-                <span className="w-[3px] h-[3px] bg-text-tertiary rounded-full" />
-              </>
-            )}
             <span>{manga.genres[0] ?? '—'}</span>
           </div>
         </div>
