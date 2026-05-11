@@ -18,7 +18,7 @@ export function PagesStrip({ thumbUrls, currentIdx, onSelect }: PagesStripProps)
   }, [currentIdx]);
 
   return (
-    <div ref={stripRef} className="flex gap-1.5 overflow-x-auto pb-1 snap-x snap-proximity">
+    <div ref={stripRef} className="flex gap-1.5 overflow-x-auto pb-1 snap-x snap-mandatory">
       {thumbUrls.map((url, i) => (
         <button
           key={i}
