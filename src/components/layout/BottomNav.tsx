@@ -15,16 +15,16 @@ export function BottomNav() {
     { label: 'Cerca', icon: Search, onClick: openSearch },
   ];
   return (
-    <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-1/95 backdrop-blur border-t border-text-primary/10 px-3 py-2 grid grid-cols-4 gap-2">
+    <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-1/95 backdrop-blur border-t border-text-primary/10 px-2 pt-2 pb-safe grid grid-cols-4 gap-1">
       {items.map(({ to, label, icon: Icon, onClick }, i) =>
         onClick || !to ? (
           <button
             key={i}
             onClick={onClick}
-            className="flex flex-col items-center gap-1 py-1 text-text-secondary hover:text-text-primary"
+            className="flex flex-col items-center justify-center gap-1 min-h-[56px] py-2 text-text-secondary hover:text-text-primary"
           >
-            <Icon className="h-5 w-5" strokeWidth={2} />
-            <span className="text-[10px] font-medium">{label}</span>
+            <Icon className="h-6 w-6" strokeWidth={2} />
+            <span className="text-[11px] font-medium leading-none">{label}</span>
           </button>
         ) : (
           <NavLink
@@ -33,13 +33,13 @@ export function BottomNav() {
             end={to === '/'}
             className={({ isActive }) =>
               cn(
-                'flex flex-col items-center gap-1 py-1 transition-colors',
+                'flex flex-col items-center justify-center gap-1 min-h-[56px] py-2 transition-colors',
                 isActive ? 'text-vermilion' : 'text-text-secondary hover:text-text-primary',
               )
             }
           >
-            <Icon className="h-5 w-5" strokeWidth={2} />
-            <span className="text-[10px] font-medium">{label}</span>
+            <Icon className="h-6 w-6" strokeWidth={2} />
+            <span className="text-[11px] font-medium leading-none">{label}</span>
           </NavLink>
         ),
       )}
