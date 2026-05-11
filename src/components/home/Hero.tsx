@@ -45,11 +45,11 @@ export function Hero() {
         <span>In primo piano · MangaWorld</span>
       </motion.div>
 
-      <div className="grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
-        <div>
+      <div className="flex flex-col lg:grid lg:grid-cols-[1.1fr_1fr] gap-8 lg:gap-12 items-stretch lg:items-center">
+        <div className="order-2 lg:order-none">
           <motion.h1
             initial="hidden" animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12 } } }}
-            className="font-serif font-semibold text-[clamp(48px,6vw,84px)] leading-[0.94] -tracking-[0.035em] mb-5 text-text-primary"
+            className="font-serif font-semibold text-[clamp(36px,6vw,84px)] leading-[0.94] -tracking-[0.035em] mb-5 text-text-primary"
           >
             <motion.span variants={lineRise} className="block">Le storie</motion.span>
             <motion.span variants={lineRise} className="block">
@@ -61,7 +61,7 @@ export function Hero() {
           <motion.p
             initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="text-[17px] leading-[1.55] text-text-secondary max-w-[480px] mb-8"
+            className="text-[15px] sm:text-[17px] leading-[1.55] text-text-secondary max-w-[480px] mb-6 sm:mb-8"
           >
             Catalogo italiano completo da MangaWorld. Tutti i capitoli, dal primo all&apos;ultimo. Solo le pagine che vuoi leggere.
           </motion.p>
@@ -69,7 +69,7 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-wrap gap-3 mb-9"
+            className="flex flex-wrap gap-3 mb-7 sm:mb-9"
           >
             <Button variant="primary" leftIcon={Play} onClick={onPrimary}>
               {lastManga && lastEntry
@@ -87,7 +87,9 @@ export function Hero() {
           <HeroMeta />
         </div>
 
-        <HeroCovers />
+        <div className="order-1 lg:order-none">
+          <HeroCovers />
+        </div>
       </div>
     </header>
   );
