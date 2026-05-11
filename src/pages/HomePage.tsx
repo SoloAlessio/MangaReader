@@ -86,7 +86,7 @@ export default function HomePage() {
       </Shelf>
 
       <Shelf id="home-trending" eyebrow="人気 · In tendenza" title="Cosa legge l'Italia">
-        <ShelfGrid cols="grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
+        <ShelfGrid cols="grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {(trending.data ?? []).map((m, i) =>
             m.id < 0 ? (
               <div key={m.id}>
