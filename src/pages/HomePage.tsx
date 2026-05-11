@@ -58,7 +58,7 @@ export default function HomePage() {
   const continueData = continueCatalog.data?.data ?? [];
 
   return (
-    <div className="px-9 py-9 max-w-[1280px] mx-auto">
+    <div className="px-4 sm:px-6 md:px-9 py-6 sm:py-7 md:py-9 max-w-[1280px] mx-auto">
       <Hero />
 
       <Shelf
