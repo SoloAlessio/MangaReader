@@ -34,9 +34,9 @@ export function ReaderTopBar({ title, chapterLabel, effectiveDirection }: Reader
         <ArrowLeft className="h-5 w-5" strokeWidth={2.2} />
       </button>
 
-      <div className="flex-1 min-w-0 hidden sm:block">
-        <div className="font-serif font-semibold text-[18px] -tracking-[0.015em] text-white truncate">{title}</div>
-        <div className="text-[12.5px] text-white/60 truncate">{chapterLabel}</div>
+      <div className="flex-1 min-w-0">
+        <div className="font-serif font-semibold text-[15px] sm:text-[18px] -tracking-[0.015em] text-white truncate">{title}</div>
+        <div className="text-[11px] sm:text-[12.5px] text-white/60 truncate">{chapterLabel}</div>
       </div>
 
       <div className="flex items-center gap-1 p-1 bg-white/[0.06] backdrop-blur-md rounded-full">
