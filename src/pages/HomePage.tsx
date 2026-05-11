@@ -87,15 +87,17 @@ export default function HomePage() {
 
       <Shelf id="home-trending" eyebrow="人気 · In tendenza" title="Cosa legge l'Italia">
         <ShelfGrid cols="grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
-          {trending.isLoading
-            ? Array.from({ length: 5 }).map((_, i) => (
-                <div key={i}>
-                  <Skeleton className="w-full aspect-[2/3] rounded-md mb-3" />
-                  <Skeleton className="h-4 w-2/3 mb-1.5" />
-                  <Skeleton className="h-3 w-1/3" />
-                </div>
-              ))
-            : (trending.data ?? []).map((m, i) => <TrendingCard key={m.id} manga={m} rank={i} />)}
+          {(trending.data ?? []).map((m, i) =>
+            m.id < 0 ? (
+              <div key={m.id}>
+                <Skeleton className="w-full aspect-[2/3] rounded-md mb-3" />
+                <Skeleton className="h-4 w-2/3 mb-1.5" />
+                <Skeleton className="h-3 w-1/3" />
+              </div>
+            ) : (
+              <TrendingCard key={m.id} manga={m} rank={i} />
+            )
+          )}
         </ShelfGrid>
       </Shelf>
 
