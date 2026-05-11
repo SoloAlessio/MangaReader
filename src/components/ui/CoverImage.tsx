@@ -11,6 +11,7 @@ interface CoverImageProps extends Omit<HTMLMotionProps<'img'>, 'src'> {
   manga: Pick<Manga, 'id' | 'thumbnailUrl' | 'title' | 'jp' | 'genres'>;
   size: CoverSize;
   rounded?: string;
+  priority?: boolean;
 }
 
 function fallbackKanji(manga: Pick<Manga, 'jp' | 'title'>): string {
@@ -26,7 +27,7 @@ function fallbackHue(id: number): number {
   return h % 360;
 }
 
-export function CoverImage({ manga, rounded = 'rounded-md', className, ...rest }: CoverImageProps) {
+export function CoverImage({ manga, rounded = 'rounded-md', className, priority = false, ...rest }: CoverImageProps) {
   const url = manga.thumbnailUrl;
   const [state, setState] = useState<'loading' | 'loaded' | 'error'>(url ? 'loading' : 'error');
 
@@ -57,7 +58,8 @@ export function CoverImage({ manga, rounded = 'rounded-md', className, ...rest }
       <motion.img
         src={url}
         alt={manga.title}
-        loading="lazy"
+        loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : 'auto'}
         decoding="async"
         onLoad={() => setState('loaded')}
         onError={() => setState('error')}
